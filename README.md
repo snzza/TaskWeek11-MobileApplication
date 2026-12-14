@@ -11,6 +11,13 @@ menampilkan dashboard berisi profil dan jumlah notifikasi yang belum
 dibaca. Notifikasi yang masuk bisa dilihat di Kotak Masuk, dibuka
 detailnya, dan ditandai sudah dibaca.
 
+## Identitas Mahasiswa
+
+- Nama: Rico Adi Pratama
+- NIM: 1124160054
+- Program Studi: Teknik Informatika
+- Kelas: Software Engineering 2
+
 ## Fitur
 
 - Login dengan Firebase Auth, setelah login langsung masuk dashboard.
@@ -41,6 +48,14 @@ detailnya, dan ditandai sudah dibaca.
 | `lib/notification_service.dart` | Izin, token, dan listener notifikasi FCM. |
 | `lib/models/` | Model data notifikasi dan profil user. |
 
+## Teknologi
+
+- Flutter dan Dart, dengan package `http` untuk request ke backend dan
+  `flutter_local_notifications` untuk menampilkan notifikasi masuk.
+- Firebase Authentication untuk login dan Firebase Cloud Messaging
+  untuk push notification.
+- Backend Notification API dari Task Week 10 (Flask dan MySQL).
+
 ## Cara menjalankan
 
 Backend Notification API dari Task Week 10 harus jalan dulu, lalu:
@@ -62,17 +77,39 @@ flutter run --dart-define=API_BASE_URL=http://192.168.1.10:5000/api
 Alamat IP pada contoh di atas diganti dengan IP laptop yang menjalankan
 backend.
 
-## Screenshot
+## Hasil Pengujian
 
-Dashboard dan detail notifikasi di aplikasi:
+1. Dashboard setelah login. Profil tampil sesuai data di backend
+   (nama, NIM, program studi, angkatan, nomor HP, dan role), dan ada
+   1 notifikasi yang belum dibaca, terlihat dari badge di ikon lonceng
+   dan keterangan di menu Kotak Masuk.
 
-![Dashboard](screenshot/1_app_dashboard.png)
-![Detail notifikasi](screenshot/2_app_detail_notifikasi.png)
+   ![Dashboard](screenshot/1_app_dashboard.png)
 
-Halaman web backend untuk perangkat terdaftar, riwayat notifikasi
-sebelum dan sesudah dibaca, dan form kirim notifikasi:
+2. Detail notifikasi. Notifikasi berjudul "Pengumpulan Tugas Week 11"
+   terbuka lengkap dengan isi pesan dan data tambahannya. Membuka
+   halaman ini sekaligus menandai notifikasi tersebut sudah dibaca di
+   backend.
 
-![Perangkat terdaftar](screenshot/3_web_device.png)
-![Riwayat sebelum dibaca](screenshot/4_web_riwayat_sebelum_dibaca.png)
-![Riwayat sesudah dibaca](screenshot/5_web_riwayat_sesudah_dibaca.png)
-![Kirim notifikasi](screenshot/6_web_kirim_notifikasi.png)
+   ![Detail notifikasi](screenshot/2_app_detail_notifikasi.png)
+
+3. Daftar perangkat di web backend. Perangkat yang sudah login dan
+   mendaftarkan token FCM tercatat di halaman device.
+
+   ![Perangkat terdaftar](screenshot/3_web_device.png)
+
+4. Riwayat notifikasi sebelum dibaca. Notifikasi yang baru dikirim
+   tercatat di riwayat dengan status belum dibaca.
+
+   ![Riwayat sebelum dibaca](screenshot/4_web_riwayat_sebelum_dibaca.png)
+
+5. Riwayat notifikasi sesudah dibaca. Setelah notifikasi dibuka di
+   aplikasi, status di riwayat berubah menjadi sudah dibaca.
+
+   ![Riwayat sesudah dibaca](screenshot/5_web_riwayat_sesudah_dibaca.png)
+
+6. Kirim notifikasi dari web backend. Notifikasi dikirim dari form di
+   web, lalu masuk ke aplikasi sebagai push notification dan tercatat
+   di Kotak Masuk.
+
+   ![Kirim notifikasi](screenshot/6_web_kirim_notifikasi.png)
